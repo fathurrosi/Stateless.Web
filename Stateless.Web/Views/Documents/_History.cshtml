@@ -1,0 +1,35 @@
+﻿@model List<Stateless.Web.Models.DocumentStateHistory>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No workflow history available.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Trigger</th>
+                <th>Old State</th>
+                <th>New State</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var h in Model)
+            {
+                <tr>
+                    <td>@h.ChangedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@h.ChangedBy</td>
+                    <td>@h.Trigger</td>
+                    <td>@h.OldState</td>
+                    <td>@h.NewState</td>
+                    <td>@h.Notes</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

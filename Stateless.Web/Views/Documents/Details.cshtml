@@ -1,0 +1,54 @@
+﻿@model Stateless.Web.Models.Document
+
+@{
+    ViewData["Title"] = "Document Details";
+}
+
+<h2>@Model.Title</h2>
+
+<div class="mb-3">
+    <strong>State:</strong>
+    <span class="badge bg-dark">@Model.State</span>
+</div>
+
+<div class="mb-3">
+    <strong>Created:</strong> @Model.CreatedAt <br />
+    <strong>Updated:</strong> @Model.UpdatedAt
+</div>
+
+<div class="mb-3">
+    <strong>Content:</strong>
+    <p class="border p-3">@Model.Content</p>
+</div>
+
+<div class="mb-3">
+    <strong>File:</strong>
+    <p class="border p-3">
+        <a href="@Model.FilePath" target="_blank">@Model.FileName</a>
+    </p>
+</div>
+
+<hr />
+
+<h4>Actions</h4>
+
+@if (Model.State == "Draft")
+{
+    <a href="/Documents/Submit/@Model.Id" class="btn btn-primary">Submit for Review</a>
+}
+
+@if (Model.State == "UnderReview")
+{
+    <a href="/Documents/Approve/@Model.Id" class="btn btn-success">Approve</a>
+    <a href="/Documents/Reject/@Model.Id" class="btn btn-danger">Reject</a>
+    <a href="/Documents/Revise/@Model.Id" class="btn btn-warning">Return for Revision</a>
+}
+
+<a href="/Documents/Edit/@Model.Id" class="btn btn-secondary">Edit</a>
+<a href="/Documents" class="btn btn-outline-dark">Back</a>
+
+<hr />
+
+<h4>Workflow History</h4>
+
+<partial name="_History" model="Model.DocumentStateHistories" />

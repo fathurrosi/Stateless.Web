@@ -1,0 +1,60 @@
+﻿@model List<Stateless.Web.Models.Document>
+
+@{
+    ViewData["Title"] = "Documents";
+}
+
+<h2>Document List</h2>
+
+<a href="/Documents/Create" class="btn btn-primary mb-3">
+    + Create New Document
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>State</th>
+            <th>File</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+            <th style="width: 150px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var doc in Model)
+        {
+            <tr>
+                <td>@doc.Id</td>
+                <td>@doc.Title</td>
+                <td>
+                    <span class="badge bg-secondary">@doc.State</span>
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(doc.FilePath))
+                    {
+                        <a href="@doc.FilePath" target="_blank">@doc.FileName</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No file</span>
+                    }
+                </td>
+
+                <td>@doc.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@doc.UpdatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <a href="/Documents/Details/@doc.Id" class="btn btn-sm btn-info">
+                        Details
+                    </a>
+
+                    <a href="/Documents/Edit/@doc.Id" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
